@@ -86,6 +86,30 @@
       "groupSlug": "all-minor-patch"
     },
     {
+      // vite-plus は bundled vitest / vite-core との厳密な版対応があるため、
+      // all-minor-patch から分離して toolchain 一式を同じ PR で更新する
+      "description": "Keep Vite+ toolchain versions in one PR",
+      "matchPackageNames": [
+        "vite",
+        "vitest",
+        "vite-plus",
+        "@voidzero-dev/vite-plus-core",
+        "@vitest/coverage-v8",
+        "@vitest/ui",
+        "@vitest/browser-preview",
+        "@vitejs/plugin-react"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "pinDigest",
+        "digest"
+      ],
+      "groupName": "Vite+ toolchain",
+      "groupSlug": "vite-plus-toolchain"
+    },
+    {
       // GitHub Actions は乗っ取りリスクを考慮して待機期間を長め（7 日）にする
       "description": "GitHub Actions wait longer to avoid compromised releases",
       "matchManagers": [

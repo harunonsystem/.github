@@ -86,6 +86,21 @@
       "groupSlug": "all-minor-patch"
     },
     {
+      // major/non-major で branch が分かれないよう、Vite+ toolchain は update type 間で統一する
+      "description": "Keep Vite+ toolchain update types together",
+      "matchPackageNames": [
+        "vite",
+        "vitest",
+        "vite-plus",
+        "@voidzero-dev/vite-plus-core",
+        "@vitest/coverage-v8",
+        "@vitest/ui",
+        "@vitest/browser-preview",
+        "@vitejs/plugin-react"
+      ],
+      "separateMajorMinor": false
+    },
+    {
       // vite-plus は bundled vitest / vite-core との厳密な版対応があるため、
       // all-minor-patch から分離して toolchain 一式を同じ PR で更新する
       "description": "Keep Vite+ toolchain versions in one PR",
@@ -141,6 +156,26 @@
       "labels": [
         "dependencies",
         "major-update"
+      ]
+    },
+    {
+      // vite-plus の minor/patch が要求する vite core の major だけ toolchain PR に合流させる
+      "description": "Automerge Vite+ core major updates with the toolchain",
+      "matchPackageNames": [
+        "@voidzero-dev/vite-plus-core"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": "Vite+ toolchain",
+      "groupSlug": "vite-plus-toolchain",
+      "minimumReleaseAge": "3 days",
+      "schedule": [
+        "before 9am on Monday"
+      ],
+      "automerge": true,
+      "labels": [
+        "dependencies"
       ]
     },
     {

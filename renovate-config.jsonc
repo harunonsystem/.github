@@ -22,14 +22,13 @@
   "reviewers": [
     "harunonsystem"
   ],
-  "assignAutomerge": true,
 
   // PR ベースで CI 通過後に自動マージ。
-  // GitHub Free の private リポでは GitHub 側の Auto-merge が使えないため、
-  // platformAutomerge を false にして Renovate 自身がマージする。
+  // GitHub 側の Auto-merge が使えるリポジトリでは作成直後に有効化し、
+  // 使えない private リポジトリでは Renovate 側の automerge にフォールバックする。
   "automerge": true,
   "automergeType": "pr",
-  "platformAutomerge": false,
+  "platformAutomerge": true,
   "prConcurrentLimit": 10,
   "prHourlyLimit": 0,
 

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "harunonsystem shared Renovate preset for private repositories without GitHub platform auto-merge",
+  "extends": [
+    "github>harunonsystem/.github//renovate-config.jsonc"
+  ],
+
+  "platformAutomerge": false,
+  "assignAutomerge": true,
+  "gitIgnoredAuthors": [
+    "41898282+github-actions[bot]@users.noreply.github.com"
+  ]
+}

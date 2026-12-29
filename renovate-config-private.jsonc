@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "harunonsystem shared Renovate preset for private repositories without GitHub platform auto-merge",
+  "extends": [
+    "github>harunonsystem/.github//renovate-config.jsonc"
+  ],
+
+  // GitHub Free の private リポジトリでは GitHub 側の Auto-merge が使えないため、
+  // Renovate 側の automerge に任せ、自動マージ対象 PR を reviewer に割り当てる。
+  "platformAutomerge": false,
+  "assignAutomerge": true
+}

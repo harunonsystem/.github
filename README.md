@@ -1,11 +1,40 @@
 # .github
 
-This repository provides common community health files for all public repositories owned by [@harunonsystem](https://github.com/harunonsystem).
+This repository provides shared community health files, Renovate presets, and reusable workflows for repositories owned by [@harunonsystem](https://github.com/harunonsystem). The Renovate presets can also be referenced across owners.
 
 Currently, the following files are managed here:
 
 *   **`FUNDING.yml`**: Provides information on how to support my projects. If you'd like to support my work, please check the sponsor button in any of my repositories for details.
 *   **`LICENSE`**: Defines the open-source license used across my projects.
+*   **`renovate-config.jsonc`**: Shared Renovate preset for repositories where GitHub platform auto-merge is available.
+*   **`renovate-config-private.jsonc`**: Shared Renovate preset for private repositories where GitHub platform auto-merge is unavailable.
+*   **`renovate-npm-lockfile.jsonc`**: Opt-in npm/pnpm lockfile maintenance rules.
+
+## Renovate presets
+
+Use `renovate-config.jsonc` for public repositories and private repositories with GitHub platform auto-merge enabled. Use `renovate-config-private.jsonc` for private repositories on GitHub Free, where platform auto-merge is unavailable; it inherits the base preset, disables `platformAutomerge`, and enables `assignAutomerge` so Renovate assigns automerge PRs to the configured reviewer.
+
+For repositories under another owner, such as `harunon-labs`, reference the presets with fully qualified `github>` preset references:
+
+```jsonc
+{
+  "extends": [
+    "github>harunonsystem/.github//renovate-config-private.jsonc"
+  ]
+}
+```
+
+For public repositories, or private repositories with platform auto-merge available, use the base preset instead:
+
+```jsonc
+{
+  "extends": [
+    "github>harunonsystem/.github//renovate-config.jsonc"
+  ]
+}
+```
+
+npm/pnpm repositories that should receive weekly lockfile maintenance can additionally extend `github>harunonsystem/.github//renovate-npm-lockfile.jsonc`.
 
 ## Reusable workflows
 

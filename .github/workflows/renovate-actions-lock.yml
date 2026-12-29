@@ -1,0 +1,45 @@
+name: Sync actions.lock on Renovate PRs (reusable)
+
+# Reusable workflow: regenerates .github/workflows/actions.lock on a Renovate
+# PR branch and pushes the result. Callers own the trigger and the renovate[bot]
+# guard; see README for the thin caller workflow.
+on:
+  workflow_call:
+    inputs:
+      head-ref:
+        description: Branch of the Renovate PR to regenerate actions.lock on
+        required: true
+        type: string
+
+jobs:
+  sync:
+    name: regenerate actions.lock
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ inputs.head-ref }}
+      - name: Install lockfile tool
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh extension install github/gh-actions-lock --pin v0.5.1
+      - name: Regenerate actions.lock
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh actions-lock
+      - name: Commit and push if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- .github/workflows/actions.lock; then
+            echo "actions.lock is already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/workflows/actions.lock
+          git commit -m "chore: regenerate actions.lock for updated actions"
+          git push
